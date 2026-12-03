@@ -1,0 +1,42 @@
+{
+  "originHash" : "79507c7862b020c2c73649268545466cdda20b6cc934cce8a31ef03c3576c20c",
+  "pins" : [
+    {
+      "identity" : "pace-crypto-openssl-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/XignSys/pace-crypto-openssl-swift.git",
+      "state" : {
+        "revision" : "d62d3dd8f31a64c6c4b95c350fe9794d56c630c9",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "pace-crypto-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/XignSys/pace-crypto-swift.git",
+      "state" : {
+        "revision" : "6a91efb2608195e961d3e9dc699ec0f083c63128",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-asn1",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-asn1.git",
+      "state" : {
+        "revision" : "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+        "version" : "1.7.4"
+      }
+    },
+    {
+      "identity" : "swiftlintplugins",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SimplyDanny/SwiftLintPlugins.git",
+      "state" : {
+        "revision" : "ef7d692fc6706e8f5628e26bcafaefa445c58a97",
+        "version" : "0.65.1"
+      }
+    }
+  ],
+  "version" : 3
+}

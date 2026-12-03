@@ -1,0 +1,38 @@
+#!/bin/sh
+# Measures the test coverage of the sources on macOS with the toolchain's own tools: runs the tests with code coverage
+# and prints the coverage of each source file (regions, functions, lines and branches) with llvm-cov.
+#
+# Usage: scripts/coverage [html]
+#   html    also writes a browsable report with the covered and uncovered lines of each file to .build/coverage
+#
+# Needs Xcode or the Command Line Tools as the active developer directory, for xcrun llvm-cov.
+
+set -eu
+
+cd "$(dirname "$0")/.."
+
+echo "== tests with code coverage"
+swift test --enable-code-coverage
+
+profile="$(dirname "$(swift test --show-codecov-path)")/default.profdata"
+bundle="$(find "$(swift build --show-bin-path)" -maxdepth 1 -name '*.xctest' | head -n 1)"
+binary="$bundle/Contents/MacOS/$(basename "$bundle" .xctest)"
+
+if [ ! -f "$profile" ] || [ ! -f "$binary" ]; then
+    echo "error: no coverage data or test binary found after the tests" >&2
+    exit 1
+fi
+
+# Only the sources of the package: not its tests and not the dependencies in the build directory.
+ignored='(\.build|Tests)/'
+
+echo "== coverage of the sources"
+xcrun llvm-cov report "$binary" -instr-profile "$profile" -ignore-filename-regex="$ignored"
+
+if [ "${1:-}" = "html" ]; then
+    output=".build/coverage"
+
+    xcrun llvm-cov show "$binary" -instr-profile "$profile" -ignore-filename-regex="$ignored" \
+        -format=html -show-branches=count -output-dir "$output"
+    echo "== report: $output/index.html"
+fi
